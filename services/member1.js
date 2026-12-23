@@ -19,7 +19,7 @@ r.post('/reports', auth('citizen'), async (req, res) => {
   if (!category_id || !Number.isFinite(lat) || !Number.isFinite(lng)) return res.status(400).json({ error: 'Category and location required' });
   const [dup] = await q(`select id from reports where category_id=$1 and status not in ('RESOLVED','REJECTED','REMOVED')
     and abs(lat-$2)<0.00045 and abs(lng-$3)<0.00050`, [category_id, lat, lng]);
-  if (dup && !req.body.force) return res.status(409).json({ error: `Similar report #${dup.id} exists nearby`, duplicate: dup.id });
+  if (dup && !req.body.force) return res.status(409).json({ error: Similar report #${dup.id} exists nearby, duplicate: dup.id });
   const [n] = await q('insert into reports(user_id,category_id,description,lat,lng) values($1,$2,$3,$4,$5) returning id', [req.user.id, category_id, description, lat, lng]);
   await setStatus(n.id, 'SUBMITTED'); res.json(n);
 });
