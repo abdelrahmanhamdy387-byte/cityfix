@@ -9,4 +9,5 @@ app.use('/api', require('./services/member2'));
 app.use('/api', require('./services/member3'));
 app.use('/api', require('./services/member4'));
 app.use((e, req, res, next) => { console.error(e); res.status(400).json({ error: 'Request failed' }); });
+app.get('/', (req, res) => res.redirect('/index.html'));
 app.listen(process.env.PORT || 3000, () => console.log('CityFix running'));
