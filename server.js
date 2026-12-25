@@ -1,9 +1,12 @@
 const express = require('express'), { init } = require('./db');
 if (!process.env.DATABASE_URL || !process.env.JWT_SECRET) throw new Error('Set DATABASE_URL and JWT_SECRET');
 const app = express();
-const ready = init();
+let ready;
 app.use(express.json(), express.static('public'));
-app.use('/api', async (req, res, next) => { await ready; next(); });
+app.use('/api', async (req, res, next) => {
+  try { await (ready ||= init().catch(() => init())); next(); }
+  catch (e) { ready = null; next(e); }
+});
 app.use('/api', require('./services/member1'));
 app.use('/api', require('./services/member2'));
 app.use('/api', require('./services/member3'));

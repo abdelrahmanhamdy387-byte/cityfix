@@ -31,3 +31,5 @@ async function setStatus(id, status) {
   await q('insert into notifications(user_id,message) values($1,$2)', [r.user_id, `Report #${id} is now ${status}`]);
 }
 module.exports = { q, init, setStatus };
+
+pool.on('error', e => console.error(e.message));
